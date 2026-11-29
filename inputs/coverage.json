@@ -1,0 +1,132 @@
+{
+  "cells": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "slots": {
+    "p": {
+      "N": [
+        "a",
+        "b"
+      ],
+      "S": [
+        "c"
+      ]
+    },
+    "q": {
+      "N": [
+        "b",
+        "d"
+      ],
+      "S": [
+        "a"
+      ]
+    }
+  },
+  "device": {
+    "P": {
+      "positions": [
+        "p",
+        "q"
+      ],
+      "settle": 2
+    },
+    "Q": {
+      "positions": [
+        "q"
+      ],
+      "settle": 1
+    }
+  },
+  "initial": {
+    "P": [
+      "p",
+      "N"
+    ],
+    "Q": [
+      "q",
+      "N"
+    ]
+  },
+  "requests": {
+    "work": [
+      "a",
+      "c"
+    ],
+    "other": [
+      "d"
+    ],
+    "deadline": 9
+  },
+  "events": [
+    [
+      "sample",
+      "P",
+      1,
+      3
+    ],
+    [
+      "planMove",
+      "P",
+      "p",
+      "S",
+      3
+    ],
+    [
+      "sample",
+      "P",
+      3,
+      6
+    ],
+    [
+      "mounted",
+      "P",
+      "p",
+      "S",
+      5
+    ],
+    [
+      "sample",
+      "P",
+      5,
+      7
+    ],
+    [
+      "sample",
+      "P",
+      7,
+      9
+    ],
+    [
+      "sample",
+      "Q",
+      5,
+      7
+    ],
+    [
+      "approve",
+      "work"
+    ]
+  ],
+  "control": {
+    "failedMount": [
+      "mounted",
+      "P",
+      "p",
+      "N",
+      5
+    ],
+    "readiness": {
+      "from": 7
+    },
+    "stale": [
+      "mounted",
+      "P",
+      "p",
+      "S",
+      3
+    ]
+  }
+}
